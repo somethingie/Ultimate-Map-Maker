@@ -1,0 +1,8 @@
+Output-type: .png
+It should make an average pixel
+It is a grey scale, so the r, g and b values are all the same
+
+My plan now is to
+- [ ] figure out how making images works
+Then loop through it per y, maybe saving it in an array if necessary, so you look at it in horizontal lines
+- [ ] figure out how to do the main calculating part. Maybe by giving the equator and the upper mot top grade line.

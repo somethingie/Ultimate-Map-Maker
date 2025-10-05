@@ -1,0 +1,21 @@
+Hello dear reader,
+The idea of this project is simple.
+Give us a wanted size, the size of a stripe in your printer and the amount of pixels per print,
+and we will create a set of .stl that you can put into your printer program to print. Easy.
+Oh, and tell us if you want us to make it a mercator projection.
+
+
+Now, I see different steps to this.
+
+1. Image prepping
+[ ] - Have a nicely precise map of the world, or a way to get a nicely precise map of the world. In the beginning this may require picture combiners
+We will be using Tangram Height Mapper for this.
+[ ] - Make it a Mercator Projection if wanted.
+[ ] - Maybe allow for cutouts, like only europe, america, etc. Maybe let the user select what they want.
+
+2. Cut it up into pieces
+[ ] - Calculate how big every block should be
+[ ] - Split them up into images of that size (or less)
+
+3. Convert it to .stl
+[ ] - Convert it to .stl
