@@ -17,7 +17,11 @@ public class TestingLibrary extends Component{
             new TestingLibrary();
         }
 
-        public void printPixelARGB(int pixel) {
+    /**
+     * Print values of a pixel
+     * @param pixel
+     */
+    public void printPixelARGB(int pixel) {
             int alpha = (pixel >> 24) & 0xff;
             int red = (pixel >> 16) & 0xff;
             int green = (pixel >> 8) & 0xff;
@@ -25,7 +29,11 @@ public class TestingLibrary extends Component{
             System.out.println("argb: " + alpha + ", " + red + ", " + green + ", " + blue);
         }
 
-        private void marchThroughImage(BufferedImage image) {
+    /**
+     * See what every pixel of the picture is and with that test how it walks through an image.
+     * @param image
+     */
+    private void marchThroughImage(BufferedImage image) {
             int w = image.getWidth();
             int h = image.getHeight();
             System.out.println("width, height: " + w + ", " + h);
@@ -40,7 +48,10 @@ public class TestingLibrary extends Component{
             }
         }
 
-        public TestingLibrary() {
+    /**
+     * Give image to test above.
+     */
+    public TestingLibrary() {
             try {
                 // get the BufferedImage, using the ImageIO class
                 BufferedImage image =

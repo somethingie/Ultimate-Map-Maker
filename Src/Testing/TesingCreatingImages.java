@@ -23,7 +23,7 @@ public class TesingCreatingImages {
             }
         }
         try {
-             ImageIO.write(image, "PNG", new File("output.png"));
+             ImageIO.write(image, "PNG", new File("test.png"));
         } catch (IOException e) {
             System.err.println(e.getMessage());
         }

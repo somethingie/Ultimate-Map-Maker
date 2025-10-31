@@ -1,3 +1,5 @@
+package MercaTORT;
+
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -66,7 +68,7 @@ public class Transformation {
             i++;
         }
         try {
-            ImageIO.write(newMap, "PNG", new File("output.png"));
+            ImageIO.write(newMap, "PNG", new File("equidistent.png"));
         } catch (IOException e) {
             System.out.println("Error creating image");
         }
