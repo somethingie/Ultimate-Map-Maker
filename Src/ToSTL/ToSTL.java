@@ -32,28 +32,30 @@ public class ToSTL {
             //calculate pixel placement
             //put in a file.
 
-
-
-
             writer.write("endsolid SUPER MAP MAKER");
         } catch (IOException e){
             System.out.println("Error writing to stl file");
         }
     }
 
-    public void createTriangle(FileWriter writer, Vertex one, Vertex two, Vertex three) throws IOException {
+    public void takeImage(String inputfilename) {
+    }
+
+
+
+    public void createTriangle(FileWriter writer, Vertex normal, Vertex one, Vertex two, Vertex three) throws IOException {
         //normalvector should point away from 0.5, 0.5, 0.001. Not x, y, nor z may be closing in on that.
         float ni, nj, nk;
-        ni = 1; nj = 1; nk = 1; // placeholder. Also, not in correct formatting AAAAAAAAAAA
+        ni = normal.x; nj = normal.y; nk = normal.z; // placeholder. I think we should be able to calculate this. Since we know the direction.
         writer.write(String.format("facet normal %f %f %f\n", ni, nj, nk));
-        writer.write("outer loop");
+        writer.write("outer loop\n");
 
         writer.write(String.format("vertex %f %f %f\n", one.x, one.y, one.z));
         writer.write(String.format("vertex %f %f %f\n", two.x, two.y, two.z));
         writer.write(String.format("vertex %f %f %f\n", three.x, three.y, three.z));
 
-        writer.write("endloop");
-        writer.write("endfacet");
+        writer.write("endloop\n");
+        writer.write("endfacet\n");
     }
 
 }
