@@ -25,27 +25,32 @@ public class TestCreatingSTL {
 //        testBaseSquare();
 //        testTopSquare();
         testTwoxTwoImage();
+//        testToSTL();
+    }
+
+    private void testToSTL() {
+        String image = "img.txt";
+        ToSTL stl = new ToSTL(image, null, false);
     }
 
     /**
      * Basic image. 2x2.
      */
     private void testTwoxTwoImage() {
-        String imagename = "threextwo.png";
-        ToSTL stlCon = new ToSTL(imagename, false); //con = converter
-        try (FileWriter writer = new FileWriter("testBase.stl")){
-            File stlFile = new File("stltest.stl");
-            writer.write("solid TEST Triangle\n"); //starting text
+        String imagename = "Testing/img.png";
+        ToSTL stlCon = new ToSTL(imagename, null,false); //con = converter
+        try (FileWriter writer = new FileWriter("test.stl")){
+            writer.write("solid TEST\n"); //starting text
 
             BufferedImage image = ImageIO.read(this.getClass().getResource(imagename));
 
-            int length = image.getWidth();
-            int width = image.getHeight();
+            int length = image.getHeight();
+            int width = image.getWidth();
 
             stlCon.makebase(writer, length, width);
             stlCon.makeumbrella(writer, image, length, width);
 
-            writer.write("endsolid TEST Triangle\n");
+            writer.write("endsolid TEST\n");
         } catch (IOException e){
             System.out.println("Error writing to stl file");
         }
@@ -53,14 +58,14 @@ public class TestCreatingSTL {
 
     private void testTopSquare() {
         String imagename = "twoxtwo.png";
-        ToSTL stlCon = new ToSTL(imagename, false); //con = converter
+        ToSTL stlCon = new ToSTL(imagename, null,false); //con = converter
         try (FileWriter writer = new FileWriter("testUnbrella.stl")){
             File stlFile = new File("stltest.stl");
             writer.write("solid TEST Umbrella\n"); //starting text
 
             BufferedImage image = ImageIO.read(this.getClass().getResource(".png"));
 
-            stlCon.makeumbrella(writer, image, image.getHeight(), image.getWidth());
+            stlCon.makeumbrella(writer, image, image.getWidth(), image.getHeight());
 
             writer.write("endsolid TEST Umbrella\n");
         } catch (IOException e){
@@ -135,7 +140,7 @@ public class TestCreatingSTL {
      * endsolid TEST Triangle
      */
     private void testBaseSquare() {
-        ToSTL stlCon = new ToSTL(null, false); //con = converter
+        ToSTL stlCon = new ToSTL(null, null, false); //con = converter
         try (FileWriter writer = new FileWriter("testBase.stl")){
             File stlFile = new File("stltest.stl");
             writer.write("solid TEST BaseSquare\n"); //starting text
@@ -185,7 +190,7 @@ public class TestCreatingSTL {
      * endsolid TEST Triangle
      */
     public void testTriangle() {
-        ToSTL stlCon = new ToSTL(null, false); //con = converter
+        ToSTL stlCon = new ToSTL(null, null,false); //con = converter
         try (FileWriter writer = new FileWriter("testTriangle.stl")){
             File stlFile = new File("stltest.stl");
             writer.write("solid TEST Triangle\n"); //starting text
