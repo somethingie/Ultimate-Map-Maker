@@ -24,20 +24,21 @@ public class TestCreatingSTL {
 //        testTriangle();
 //        testBaseSquare();
 //        testTopSquare();
-        testTwoxTwoImage();
-//        testToSTL();
+//        testTwoxTwoImage();
+        testToSTL();
     }
 
     private void testToSTL() {
         String image = "img.txt";
-        ToSTL stl = new ToSTL(image, null, false);
+        String output = "test.stl";
+        new ToSTL(null, null, false);
     }
 
     /**
      * Basic image. 2x2.
      */
     private void testTwoxTwoImage() {
-        String imagename = "Testing/img.png";
+        String imagename = "ToSTL/img.png";
         ToSTL stlCon = new ToSTL(imagename, null,false); //con = converter
         try (FileWriter writer = new FileWriter("test.stl")){
             writer.write("solid TEST\n"); //starting text

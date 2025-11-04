@@ -8,7 +8,8 @@ import java.io.IOException;
 
 /**
  * TODO:
- * - [ ] flip!!
+ * - [x] flip!!
+ * - [x] get images from desired folder
  * - [ ] binary
  * - [ ] very precise maker
  */
@@ -19,9 +20,8 @@ import java.io.IOException;
  */
 public class ToSTL {
 
-    private String inputfilename = "ToSTL//img.png";
-    private String outputfilename = "Result//stl.stl";
-    File outputfile;
+    private String inputfilename = "Src/ToSTL/img.png";
+    private String outputfilename = "Result/stl.stl";
     boolean precise; //if use vertex for every corner of the square or for every middle of the square (4 vs 1 vertex per pixel)
     float z_offset = (float) 0.1;
     float z_scale = 1; //how high should it go
@@ -32,25 +32,31 @@ public class ToSTL {
     }
 
     public ToSTL(String inputfilename, String outputfilename, boolean precise) {
+        System.out.println("Current working directory: " + System.getProperty("user.dir"));
         if (inputfilename != null && inputfilename.toLowerCase().matches("[a-z]+\\.png")) {
             this.inputfilename = inputfilename;
         }
+
         if (outputfilename != null && outputfilename.toLowerCase().matches("[a-z]+\\.stl")) {
             this.outputfilename = outputfilename;
         }
         this.precise = precise;
 
-//        transform();
+        System.out.println("Input filename: " + this.inputfilename + " \nOutputfilename: " + this.outputfilename);
+        transform();
     }
 
     /**
      * Function that does the transformation.
      */
     private void transform() {
-        try (FileWriter writer = new FileWriter(outputfilename)){
-            outputfile = new File(outputfilename);
+        try {
+            BufferedImage image =
+                    ImageIO.read(new File(inputfilename));
 
-            BufferedImage image = ImageIO.read(this.getClass().getResource(inputfilename));
+            if (image == null) {
+                System.out.println("sorry, we could not find the image at " + this.inputfilename);
+            }
 
             int length = image.getHeight();
             int width = image.getWidth();
@@ -59,14 +65,17 @@ public class ToSTL {
                 System.out.println("We are sorry, that image is too chonky for us. Try again when we have moved away from ASCII STL");
             }
 
-            writer.write("solid SUPER MAP MAKER\n"); //starting text
+            try (FileWriter writer = new FileWriter(outputfilename)) {
 
-            makebase(writer, length, width);
-            makeumbrella(writer, image, length, width);// make top layer and sides.
+                writer.write("solid SUPER MAP MAKER\n"); //starting text
 
-            writer.write("endsolid SUPER MAP MAKER");
+                makebase(writer, length, width);
+                makeumbrella(writer, image, length, width);// make top layer and sides.
+
+                writer.write("endsolid SUPER MAP MAKER");
+            }
         } catch (IOException e){
-            System.out.println("Error writing to stl file");
+                System.out.println("Error writing to stl file \n" + e.getMessage());
         }
     }
 
@@ -103,10 +112,12 @@ public class ToSTL {
             y_edge = (y == length - 1); //used to get pixel value.
             int x = 0;
 
-            z = ((image.getRGB(x, y) >> 16) & 0xff) / (float) 255; // it should be grayscale, in which case r, g and b should have the same value. We don't check this.
+//            z = ((image.getRGB(x, y) >> 16) & 0xff) / (float) 255; // it should be grayscale, in which case r, g and b should have the same value. We don't check this.
+            z = ((image.getRGB(width - x - 1, y) >> 16) & 0xff) / (float) 255; // it should be grayscale, in which case r, g and b should have the same value. We don't check this.
             d = new Vertex(x, y / div, z + z_offset); //these values will go to a next, then be overwritten with the actual values.
 
-            int pixel = image.getRGB(x, y + (y_edge? 0 : 1));
+//            int pixel = image.getRGB(x, y + (y_edge? 0 : 1));
+            int pixel = image.getRGB(width - 1 - x, (y + (y_edge? 0 : 1)));
             z = ((pixel >> 16) & 0xff) / (float) 255;
             b = new Vertex(x, (y + 1)/ div, z + z_offset); //these values will go to c in the next loop
 
@@ -119,11 +130,13 @@ public class ToSTL {
                 c = b;
 
                 x_edge = (x == width - 1); //used to get correct pixel value.
-                z = ((image.getRGB((x + (x_edge? 0 : 1)), (y + (y_edge? 0 : 1))) >> 16) & 0xff) / (float) 255;
+//                z = ((image.getRGB((x + (x_edge? 0 : 1)), (y + (y_edge? 0 : 1))) >> 16) & 0xff) / (float) 255;
+                z = ((image.getRGB(width - 1 - (x + (x_edge? 0 : 1)), (y + (y_edge? 0 : 1))) >> 16) & 0xff) / (float) 255;
 
                 b = new Vertex((x + 1) / div, (y + 1) / div, z + z_offset);
 
-                z = ((image.getRGB((x + (x_edge? 0 : 1)), y) >> 16) & 0xff) / (float) 255;
+//                z = ((image.getRGB((x + (x_edge? 0 : 1)), y) >> 16) & 0xff) / (float) 255;
+                z = ((image.getRGB(width - 1 - (x + (x_edge? 0 : 1)), y) >> 16) & 0xff) / (float) 255;
                 d = new Vertex((x + 1) / div, y / div, z + z_offset);
 
                 createTriangle(writer, a, b, c);

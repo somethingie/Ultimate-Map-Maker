@@ -18,4 +18,46 @@ We will be using Tangram Height Mapper for this.
 [ ] - Split them up into images of that size (or less)
 
 3. Convert it to .stl
-[ ] - Convert it to .stl
+[x] - Convert it to .stl
+
+
+General goal (less intense -> more intense):
+1. Make a 3d world map for me
+2.  Make tools to simplify making maps for others
+3.  Make a tool to make it reeaaally easy for others.
+
+
+# Dataflow to make it easy for me
+0.   . Figure out my needs
+        - From which degree north to which degree south?
+            - 80 / 85 to 80
+        - How big is one block
+        - From which degree to which degree W / E should it go
+            - Hawai as beginning (exc) and en (incl)
+        - How many pixels should the end picture be (at least)
+1.   . Combine smaller Tangram Heightmapper images into one big useable image
+        - We know the general positioning of two maps. place this map above you, etc.
+2. ~ . Turn it into an equidistant projection
+3.   . Decrease quality to meet my needs
+4.   . Cut picture up in correct amount of blocks
+5. V . Turn those blocks into .stl files
+
+
+# Dataflow to make it really easy for others //never gonna happen
+I want the general dataflow to be:
+1. What map will we make
+1a. Ask user for:
+- desired N/S degrees (max 80, I think)
+- desired starting and ending point (pacific, atlantic, indian ocean) (can be different start and end)
+1b. We state the end size.
+- Ask if this is ok. If not -> 1a.
+
+2. What will the map look like in real life
+2a. Ask printer information
+- desired width (following equator) (what is our max size?)
+- desired height
+- Size printer bed
+- precision printer.
+
+3. Compile desired image
+- Use start ...

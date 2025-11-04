@@ -68,7 +68,7 @@ public class Transformation {
             i++;
         }
         try {
-            ImageIO.write(newMap, "PNG", new File("equidistent.png"));
+            ImageIO.write(newMap, "PNG", new File("MercaTORT/equidistent.png"));
         } catch (IOException e) {
             System.out.println("Error creating image");
         }
